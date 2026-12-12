@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b4d">
+<meta name="description" content="English Manager – nauka angielskiego B1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<title>English Manager</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">EM</div><div><strong>English Manager</strong><small>British English · B1</small></div></div>
+  <button id="themeToggle" class="icon-btn" aria-label="Zmień motyw">☾</button>
+</header>
+<main>
+  <section class="welcome">
+    <div><p class="eyebrow">YOUR PERSONAL ENGLISH COURSE</p><h1>Good to see you!</h1><p>Małe kroki. Większa swoboda w rozmowie.</p></div>
+    <div class="level-pill">B1 · BRITISH</div>
+  </section>
+  <section class="stats">
+    <article><span id="wordCount">0</span><small>Moje słówka</small></article>
+    <article><span id="dueCount">0</span><small>Do powtórki</small></article>
+    <article><span id="learnedCount">0</span><small>Opanowane</small></article>
+  </section>
+  <nav class="tabs" aria-label="Menu">
+    <button class="tab active" data-tab="learn">Nauka</button>
+    <button class="tab" data-tab="review">Powtórki</button>
+    <button class="tab" data-tab="drill">Wzorce</button>
+    <button class="tab" data-tab="vocab">Słownik</button>
+    <button class="tab" data-tab="add">Dodaj</button>
+  </nav>
+
+  <section id="learnPanel" class="panel">
+    <div class="section-heading"><p class="eyebrow">START LEARNING</p><h2>Wybierz temat</h2></div>
+    <div id="topicList" class="topic-grid"></div>
+    <article id="lesson" class="lesson-card hidden">
+      <div class="lesson-top"><span class="tag" id="lessonCategory"></span><span class="tag">B1</span></div>
+      <h2 id="lessonTitle"></h2>
+      <p id="lessonDescription" class="muted"></p>
+      <div id="lessonText" class="reading-text"></div>
+      <div class="audio-controls">
+        <button id="speakBtn" class="primary-btn">▶ Odsłuchaj</button>
+        <button id="pauseBtn" class="secondary-btn">⏸</button>
+        <button id="stopBtn" class="secondary-btn">■</button>
+        <label class="speed-control">Tempo
+          <select id="speechRate"><option value="0.7">Wolno</option><option value="0.85">Spokojnie</option><option value="1" selected>Normalnie</option><option value="1.15">Szybciej</option></select>
+        </label>
+      </div>
+      <p class="hint">Dotknij słowa albo zaznacz frazę palcem – zobaczysz tłumaczenie i dodasz do słownika. Dotknij ▶ przy zdaniu, by czytać od niego.</p>
+      <div id="wordDetail" class="word-detail hidden"></div>
+      <h3>Przydatne zwroty</h3>
+      <div id="phraseList" class="phrase-list"></div>
+      <button id="deleteTopicBtn" class="secondary-btn full hidden">Usuń ten własny tekst</button>
+    </article>
+  </section>
+
+  <section id="reviewPanel" class="panel hidden">
+    <div class="section-heading"><p class="eyebrow">SPACED REPETITION</p><h2>Powtórki</h2></div>
+    <article id="card" class="form-card flash"></article>
+  </section>
+
+  <section id="drillPanel" class="panel hidden">
+    <div class="section-heading"><p class="eyebrow">CHUNKS &amp; TENSES</p><h2>Wzorce zdań</h2></div>
+    <select id="drillMode" class="text-input"><option value="stems">Początki zdań: dokończ zdanie</option><option value="tenses">Ten sam zwrot w różnych czasach</option></select>
+    <article id="drillCard" class="form-card flash"></article>
+    <article class="form-card"><h3>Karta do druku / PDF</h3>
+      <select id="printScope" class="text-input"><option value="all">Wszystko</option><option value="words">Słówka (mój słownik)</option><option value="stems">Wzorce zdań</option><option value="tenses">Czasy</option></select>
+      <button id="printBtn" class="primary-btn full">🖨 Przygotuj do druku</button>
+      <p class="hint">W oknie drukowania wybierz „Zapisz jako PDF”, jeśli nie masz drukarki.</p></article>
+  </section>
+
+  <section id="vocabPanel" class="panel hidden">
+    <div class="section-heading"><p class="eyebrow">MY VOCABULARY</p><h2>Mój słownik</h2></div>
+    <input id="vocabSearch" class="text-input" placeholder="Szukaj słowa lub tłumaczenia…">
+    <div id="vocabList" class="vocab-list"></div>
+  </section>
+
+  <section id="addPanel" class="panel hidden">
+    <div class="section-heading"><p class="eyebrow">PERSONAL CONTENT</p><h2>Dodaj do nauki</h2></div>
+    <form id="wordForm" class="form-card">
+      <label>Angielskie słowo lub zwrot<input id="newEnglish" required class="text-input" placeholder="e.g. delivery note"></label>
+      <label>Polskie tłumaczenie <button type="button" id="autoTr" class="link-btn">podpowiedz</button><input id="newPolish" required class="text-input" placeholder="np. dokument dostawy"></label>
+      <label>Przykładowe zdanie<input id="newExample" class="text-input" placeholder="Please check the delivery note."></label>
+      <button class="primary-btn full" type="submit">＋ Dodaj słówko</button>
+      <p id="wordStatus" class="hint"></p>
+    </form>
+    <article class="form-card">
+      <h3>Dodaj własny tekst</h3>
+      <label>Tytuł<input id="customTitle" class="text-input" placeholder="My warehouse routine"></label>
+      <label>Kategoria<select id="customCat" class="text-input"><option>WAREHOUSE</option><option>MANAGEMENT</option><option>LOGISTICS</option><option>EVERYDAY</option><option>MY TEXT</option></select></label>
+      <label>Tekst po angielsku<textarea id="customText" class="text-input" rows="5" placeholder="Paste your English text here…"></textarea></label>
+      <label>Zwroty (opcjonalnie, po jednym w linii: angielski ; polski)<textarea id="customPhrases" class="text-input" rows="3" placeholder="Please recount the items. ; Proszę ponownie przeliczyć."></textarea></label>
+      <button id="saveTextBtn" class="secondary-btn full">Zapisz tekst</button>
+      <p id="textStatus" class="hint"></p>
+    </article>
+    <article class="form-card">
+      <h3>Pakiet startowy</h3><p class="muted">40 najczęstszych słówek i zwrotów magazynowo-managerskich.</p>
+      <button id="packBtn" class="secondary-btn full">＋ Dodaj pakiet do słownika</button><p id="packStatus" class="hint"></p>
+    </article>
+    <article class="form-card">
+      <h3>Import / eksport</h3>
+      <p class="muted">CSV z Excela (UTF-8), kolumny: English, Polish, Example.</p>
+      <input id="csvFile" type="file" accept=".csv,text/csv" class="text-input">
+      <button id="importBtn" class="secondary-btn full">Importuj CSV</button>
+      <button id="exportBtn" class="secondary-btn full">Eksportuj słownik (CSV)</button>
+      <p id="importStatus" class="hint"></p>
+    </article>
+    <article class="form-card">
+      <h3>Kopia zapasowa</h3>
+      <p class="muted">Dane są tylko w tej przeglądarce. Rób kopię od czasu do czasu (lub przed zmianą telefonu).</p>
+      <button id="backupBtn" class="secondary-btn full">Pobierz kopię (JSON)</button>
+      <input id="restoreFile" type="file" accept=".json,application/json" class="text-input">
+      <button id="restoreBtn" class="secondary-btn full">Przywróć z kopii</button>
+      <p id="backupStatus" class="hint"></p>
+    </article>
+    <article class="form-card">
+      <h3>Głos lektora</h3>
+      <select id="voiceSelect" class="text-input"></select>
+      <button id="testVoice" class="secondary-btn full">🔊 Test głosu</button>
+    </article>
+  </section>
+</main>
+<footer>English Manager · Twoja nauka, Twoje tempo</footer>
+<div id="printArea"></div>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
